@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CodeToon</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/src/css/auth.css">
+
+    <style>
+        body {
+            background: #f4f6fc;
+            font-family: Inter, sans-serif;
+            color: #202744;
+        }
+
+        .dashboard-wrapper {
+            min-height: 100vh;
+        }
+
+        .dashboard-navbar {
+            background: #fff;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(30,40,90,0.06);
+        }
+
+        .dashboard-logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #3447a5;
+        }
+
+        .dashboard-logo span {
+            color: #7658d6;
+        }
+
+        .logout-button {
+            padding: 11px 22px;
+            border: 1px solid #e0e3f0;
+            background: #fff;
+            color: #5969c8;
+            border-radius: 8px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #f0f1ff;
+        }
+
+        .dashboard-content {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .welcome-card {
+            padding: 40px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                #3447a5,
+                #7658d6
+            );
+            box-shadow: 0 12px 30px rgba(89,85,202,0.16);
+        }
+
+        .welcome-card h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #e1e4ff;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(30,40,90,0.05);
+        }
+
+        .dashboard-card h2 {
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9eaff;
+            color: #4659c9;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .profile-email {
+            color: #858ba0;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #9298aa;
+            margin-top: 18px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .feature-description {
+            font-size: 13px;
+            color: #858ba0;
+            line-height: 1.8;
+        }
+
+        .dashboard-status {
+            margin-top: 25px;
+            color: #187747;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-status.error {
+            color: #c43d3d;
+        }
+
+        .loading-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            color: #5969c8;
+        }
+        /* Fix loading screen visibility */
+        .loading-screen[hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-navbar {
+                padding: 16px 20px;
+            }
+
+            .dashboard-content {
+                margin-top: 25px;
+                padding: 0 15px;
+            }
+
+            .welcome-card {
+                padding: 28px 22px;
+            }
+
+            .welcome-card h1 {
+                font-size: 24px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <h3>Verifying your account...</h3>
+    </div>
+
+
+    <!-- Dashboard -->
+    <div id="dashboardWrapper" class="dashboard-wrapper" hidden>
+
+        <!-- Navigation -->
+        <nav class="dashboard-navbar">
+
+            <div class="dashboard-logo">
+                Code<span>Toon</span>
+            </div>
+
+            <button
+                id="logoutButton"
+                class="logout-button"
+                type="button"
+            >
+                Logout
+            </button>
+
+        </nav>
+
+
+        <!-- Main content -->
+        <main class="dashboard-content">
+
+            <section class="welcome-card">
+
+                <h1>
+                    Welcome, <span id="welcomeName">Student</span>!
+                </h1>
+
+                <p>
+                    Welcome to your CodeToon learning space.
+                    Your coding journey continues here.
+                </p>
+
+            </section>
+
+
+            <section class="dashboard-grid">
+
+                <!-- Profile -->
+                <div class="dashboard-card">
+
+                    <h2>My Profile</h2>
+
+                    <div
+                        id="profileAvatar"
+                        class="profile-avatar"
+                    >
+                        U
+                    </div>
+
+                    <div
+                        id="profileName"
+                        class="profile-name"
+                    >
+                        Loading...
+                    </div>
+
+                    <div
+                        id="profileEmail"
+                        class="profile-email"
+                    ></div>
+
+                    <div class="info-label">
+                        Account Created
+                    </div>
+
+                    <div
+                        id="createdAt"
+                        class="info-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <!-- Learning space -->
+                <div class="dashboard-card">
+
+                    <h2>Your Learning Space</h2>
+
+                    <p class="feature-description">
+                        Your CodeToon learning dashboard is ready.
+                        Programming language exploration, visual
+                        code explanations and learning tools will
+                        be available here as we develop the next
+                        modules.
+                    </p>
+
+                    <div class="dashboard-status">
+                        ✓ Account authenticated successfully
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div
+                id="dashboardMessage"
+                class="dashboard-status"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+        </main>
+
+    </div>
+
+
+    <script type="module" src="/src/js/dashboard.js"></script>
+
+</body>
+</html>

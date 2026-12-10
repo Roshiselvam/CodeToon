@@ -1,0 +1,304 @@
+/* AI Explainer page */
+
+/* ---------- two-column layout ---------- */
+.explainer-page .explainer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px;
+  align-items: start;
+}
+
+.explainer-page .explainer-left {
+  min-width: 0;
+}
+
+/* The chat stays in view while the page scrolls */
+.explainer-page .explainer-right {
+  position: sticky;
+  top: 16px;
+  height: calc(100vh - 32px);
+  min-height: 460px;
+}
+
+.explainer-page .editor-toolbar {
+  flex-wrap: wrap;
+}
+
+.explainer-page .toolbar-actions {
+  flex-wrap: wrap;
+}
+
+.explainer-page #editor-container {
+  height: 340px;
+}
+
+.explainer-page .explain-panel {
+  margin-top: 16px;
+}
+
+.explainer-hint {
+  font-size: 11px;
+  color: #a998ff;
+}
+
+.explain-placeholder {
+  color: #758098;
+  font-size: 13px;
+}
+
+.explainer-page .toolbar-actions .explain-button {
+  font-size: 12px;
+}
+
+/* Fonts that show Tamil correctly (Windows has Nirmala UI built in) */
+.explainer-page .explain-content,
+.explainer-page .ask-body,
+.explainer-page .ask-textarea {
+  font-family: "Inter", "Nirmala UI", "Latha", "Noto Sans Tamil",
+    "Segoe UI", sans-serif;
+}
+
+.explainer-page .explain-code {
+  font-family: Consolas, monospace;
+}
+
+/* Answer language selector */
+.answer-language {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #aeb6cc;
+}
+
+.answer-language select {
+  background: #252e43;
+  border: 1px solid #3a4560;
+  color: #e5e9f3;
+  border-radius: 6px;
+  padding: 9px 12px;
+  outline: none;
+  font-family: "Inter", "Nirmala UI", "Latha", "Noto Sans Tamil", sans-serif;
+}
+
+/* ---------- chat panel ---------- */
+.ask-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #2b344b;
+  border-radius: 12px;
+  background: #171d2b;
+  overflow: hidden;
+}
+
+.ask-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #293047;
+  font-size: 11px;
+}
+
+.ask-header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ask-header strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ask-header button {
+  padding: 4px 10px;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ask-header-tools .answer-language span {
+  display: none;
+}
+
+.ask-header-tools .answer-language select {
+  padding: 6px 10px;
+}
+
+.ask-body {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.qa-item {
+  margin-bottom: 18px;
+}
+
+.qa-question,
+.qa-answer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.qa-badge {
+  flex-shrink: 0;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #292b50;
+  color: #a998ff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.qa-badge-ai {
+  background: #7058e8;
+  color: #fff;
+}
+
+.qa-question p {
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.qa-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.qa-cancel {
+  margin-left: 10px;
+  padding: 2px 8px;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.ask-input {
+  padding: 12px 16px 16px;
+  border-top: 1px solid #293047;
+  background: #151b29;
+}
+
+.ask-textarea {
+  width: 100%;
+  min-height: 74px;
+  max-height: 160px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #3a4560;
+  border-radius: 8px;
+  background: #101522;
+  color: #e6e9f3;
+  font-size: 13px;
+  outline: none;
+}
+
+.ask-textarea:focus {
+  border-color: #7058e8;
+}
+
+.ask-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ask-actions small {
+  color: #758098;
+  font-size: 11px;
+}
+
+.ask-notice {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.ask-button {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #7058e8;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ask-button:hover:not(:disabled) {
+  background: #806bf0;
+}
+
+.ask-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Toony stays clear of the chat on this page ---------- */
+body:has(.explainer-page) .toony {
+  right: auto;
+  left: 268px;
+}
+
+body:has(.explainer-page) .toony-bubble {
+  right: auto;
+  left: 88%;
+}
+
+body:has(.explainer-page) .toony-bubble::after {
+  right: auto;
+  left: -9px;
+  border-right: none;
+  border-bottom: 3px solid var(--toon-ink);
+  border-left: 3px solid var(--toon-ink);
+  transform: rotate(45deg);
+}
+
+/* ---------- smaller screens: the chat moves below ---------- */
+@media (max-width: 1200px) {
+  .explainer-page .explainer-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainer-page .explainer-right {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  .ask-panel {
+    height: auto;
+  }
+
+  .ask-body {
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 550px) {
+  .answer-language span {
+    display: none;
+  }
+
+  body:has(.explainer-page) .toony {
+    left: 10px;
+  }
+}

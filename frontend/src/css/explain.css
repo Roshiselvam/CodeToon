@@ -1,0 +1,130 @@
+/* AI explanation panel (Workspace) */
+
+.explain-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #7c5cff;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explain-button:hover:not(:disabled) {
+  background: #6a49f0;
+}
+
+.explain-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.explain-panel {
+  margin: 16px 0 0;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 12px;
+  background: rgba(124, 92, 255, 0.06);
+  overflow: hidden;
+}
+
+.explain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.explain-header > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explain-language {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.explain-header button {
+  padding: 4px 10px;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.explain-content {
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.explain-content h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+
+.explain-content section:first-child h3 {
+  margin-top: 0;
+}
+
+.explain-content p {
+  margin: 0 0 8px;
+}
+
+.explain-loading {
+  opacity: 0.8;
+}
+
+.explain-error {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.explain-steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.explain-steps li {
+  margin-bottom: 14px;
+}
+
+.explain-lines {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7c5cff;
+}
+
+.explain-code {
+  margin: 4px 0 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #e5e7eb;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.explain-concepts,
+.explain-tips {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.explain-concepts li,
+.explain-tips li {
+  margin-bottom: 6px;
+}
+
+.explain-note {
+  margin-top: 16px;
+  font-size: 12px;
+  opacity: 0.65;
+}

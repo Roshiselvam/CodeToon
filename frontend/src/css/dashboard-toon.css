@@ -1,0 +1,176 @@
+/* Phase 3: cartoon dashboard.
+   Loaded after dashboard.css; the #root selectors win over it. */
+
+#root .ct-dashboard {
+  /* ---------- fonts ---------- */
+  & :is(.hero-card h1, .section-title, .feature-card h3, .profile-card h3, .card-title) {
+    font-family: var(--toon-font);
+  }
+
+  /* ---------- hero ---------- */
+  & .hero-card {
+    border: 4px solid var(--toon-ink);
+    border-radius: 24px;
+    box-shadow: 0 8px 0 var(--toon-ink), 0 20px 40px rgba(88, 60, 200, 0.3);
+  }
+
+  & .hero-card h1 {
+    font-size: 34px;
+    letter-spacing: 0.2px;
+  }
+
+  & .typewriter {
+    font-size: 16px;
+  }
+
+  & .code-window {
+    border: 3px solid var(--toon-ink);
+    box-shadow: 0 6px 0 var(--toon-ink);
+  }
+
+  /* ---------- section headings ---------- */
+  & .section-title {
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  /* ---------- feature cards: sticker style ---------- */
+  & .feature-card {
+    --tint: #ffe58a;
+
+    background: var(--tint);
+    color: var(--toon-ink);
+    border: 3px solid var(--toon-ink);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--toon-ink);
+  }
+
+  & .feature-card:nth-child(6n + 2) { --tint: #c9b8ff; }
+  & .feature-card:nth-child(6n + 3) { --tint: #9be7c9; }
+  & .feature-card:nth-child(6n + 4) { --tint: #9fdcf5; }
+  & .feature-card:nth-child(6n + 5) { --tint: #ffb3cc; }
+  & .feature-card:nth-child(6n + 6) { --tint: #ffcf8a; }
+
+  & .feature-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: var(--toon-ink);
+    box-shadow: 0 12px 0 var(--toon-ink);
+  }
+
+  & .feature-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 var(--toon-ink);
+  }
+
+  & .feature-card:focus-visible {
+    outline: 3px dashed var(--toon-sky);
+    outline-offset: 4px;
+  }
+
+  & .feature-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  & .feature-card p {
+    color: #2b3350;
+    font-size: 12.5px;
+  }
+
+  & .feature-icon {
+    font-size: 36px;
+    filter: drop-shadow(0 3px 0 rgba(11, 15, 28, 0.25));
+  }
+
+  & .badge {
+    padding: 3px 10px;
+    border: 2px solid var(--toon-ink);
+    color: var(--toon-ink);
+    font-family: var(--toon-font);
+    font-size: 10px;
+    font-weight: 700;
+    transform: rotate(4deg);
+  }
+
+  & .badge.live {
+    background: var(--toon-green);
+  }
+
+  & .badge.soon {
+    background: #ffffff;
+    animation: none;
+  }
+
+  /* ---------- profile card ---------- */
+  & .profile-card {
+    background: var(--toon-cream);
+    color: var(--toon-ink);
+  }
+
+  & .side-card {
+    border: 3px solid var(--toon-ink);
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--toon-ink);
+  }
+
+  & .profile-card .email {
+    color: #4a5272;
+  }
+
+  & .meta-row {
+    border-top: 2px dashed rgba(11, 15, 28, 0.35);
+    color: #4a5272;
+  }
+
+  & .meta-row strong {
+    color: var(--toon-ink);
+  }
+
+  & .avatar-face {
+    border: 3px solid var(--toon-ink);
+    color: #ffffff;
+  }
+
+  /* ---------- getting started card ---------- */
+  & .side-card:not(.profile-card) {
+    background: #d9ccff;
+    color: var(--toon-ink);
+  }
+
+  & .card-title {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  & .ring-bg {
+    stroke: rgba(11, 15, 28, 0.18);
+  }
+
+  & .ring-text small {
+    color: #4a5272;
+  }
+
+  & .checklist li,
+  & .checklist li.done {
+    color: var(--toon-ink);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  & .check {
+    border: 2.5px solid var(--toon-ink);
+    background: #ffffff;
+  }
+
+  & .checklist li.done .check {
+    background: var(--toon-green);
+    border-color: var(--toon-ink);
+    color: var(--toon-ink);
+    font-weight: 800;
+  }
+
+  /* ---------- softer background blobs ---------- */
+  & .blob {
+    opacity: 0.22;
+  }
+}

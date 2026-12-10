@@ -1,0 +1,223 @@
+/* 3D Movie page (matches the dark CodeToon theme) */
+
+.movie-page .mv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .movie-page .mv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.movie-page .mv-card {
+  background: #171d2d;
+  border: 1px solid #293047;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.movie-page .mv-card + .mv-card {
+  margin-top: 14px;
+}
+
+.movie-page .mv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.movie-page .mv-head strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+
+.movie-page select,
+.movie-page .mv-btn {
+  background: #1b2233;
+  color: #e6e9f2;
+  border: 1px solid #333c58;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.movie-page .mv-btn.primary {
+  background: #7c5cff;
+  border-color: #7c5cff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.movie-page .mv-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.movie-page .mv-btn.on {
+  background: #7c5cff33;
+  border-color: #7c5cff;
+}
+
+.movie-page .mv-code {
+  width: 100%;
+  min-height: 300px;
+  resize: vertical;
+  background: #0f1420;
+  color: #e6e9f2;
+  border: 1px solid #293047;
+  border-radius: 10px;
+  padding: 12px;
+  font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  tab-size: 4;
+}
+
+.movie-page .mv-msg {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.movie-page .mv-msg.error {
+  background: rgba(255, 107, 122, 0.14);
+  border: 1px solid rgba(255, 107, 122, 0.5);
+}
+
+.movie-page .mv-msg.info {
+  background: rgba(124, 92, 255, 0.14);
+  border: 1px solid rgba(124, 92, 255, 0.45);
+}
+
+.movie-page .mv-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8f9ab4;
+  line-height: 1.5;
+}
+
+.movie-page .mv-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #bfe3ff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.movie-page .mv-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.movie-page .mv-sub {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 4%;
+  text-align: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.66);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: clamp(12px, 1.6vw, 17px);
+  line-height: 1.4;
+}
+
+.movie-page .mv-error,
+.movie-page .mv-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: #1b2233;
+  color: #cdd5ea;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.movie-page .mv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.movie-page .mv-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: #aeb8cd;
+}
+
+.movie-page .mv-follow {
+  margin: 0;
+  background: #0f1420;
+  border: 1px solid #293047;
+  border-radius: 10px;
+  padding: 8px 0;
+  font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.movie-page .mv-follow span {
+  display: block;
+  padding: 0 12px;
+  border-left: 4px solid transparent;
+  white-space: pre;
+}
+
+.movie-page .mv-follow span.on {
+  background: rgba(255, 210, 63, 0.2);
+  border-left-color: #ffd23f;
+}
+
+.movie-page .mv-follow i {
+  display: inline-block;
+  width: 28px;
+  color: #5d6785;
+  font-style: normal;
+}
+
+.movie-page .mv-output {
+  margin-top: 10px;
+  background: #0b1220;
+  color: #7cffb2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow: auto;
+}
+
+.movie-page .mv-input {
+  width: 100%;
+  min-height: 90px;
+  resize: vertical;
+  background: #0f1420;
+  color: #e6e9f2;
+  border: 1px solid #293047;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.movie-page .mv-input.need {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
+}

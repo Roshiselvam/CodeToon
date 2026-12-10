@@ -1,0 +1,103 @@
+.ct-logo {
+  --o: #1b1340;
+  display: inline-flex;
+  align-items: center;
+  font-family: "Fredoka", "Comic Sans MS", "Chalkboard SE", cursive;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  user-select: none;
+}
+
+.ct-logo-sm { font-size: 24px; }
+.ct-logo-md { font-size: 32px; }
+.ct-logo-lg { font-size: 64px; }
+
+.ct-letter,
+.ct-eye {
+  display: inline-block;
+  transform-origin: bottom center;
+  animation: ct-bounce 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+.ct-letter {
+  color: var(--c);
+  text-shadow:
+    -0.05em 0 0 var(--o), 0.05em 0 0 var(--o),
+    0 -0.05em 0 var(--o), 0 0.05em 0 var(--o),
+    -0.05em -0.05em 0 var(--o), 0.05em -0.05em 0 var(--o),
+    -0.05em 0.05em 0 var(--o), 0.05em 0.05em 0 var(--o),
+    0 0.1em 0 var(--o), 0 0.16em 0.08em rgba(0, 0, 0, 0.4);
+}
+
+.ct-logo:hover .ct-letter,
+.ct-logo:hover .ct-eye {
+  animation-duration: 0.9s;
+}
+
+/* The two "o" letters are cartoon eyes */
+.ct-eye {
+  position: relative;
+  width: 0.62em;
+  height: 0.72em;
+  margin: 0 0.02em;
+  background: #ffffff;
+  border: 0.06em solid var(--o);
+  border-radius: 50%;
+  box-shadow: 0 0.1em 0 var(--o), 0 0.16em 0.08em rgba(0, 0, 0, 0.4);
+}
+
+.ct-pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.26em;
+  height: 0.26em;
+  margin: -0.13em 0 0 -0.13em;
+  background: var(--o);
+  border-radius: 50%;
+  animation: ct-look 5s ease-in-out infinite;
+}
+
+/* Eyelid for blinking */
+.ct-eye::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--o);
+  border-radius: 50%;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: ct-lid 4.5s ease-in-out infinite;
+}
+
+.ct-sidebar-logo {
+  margin-bottom: 42px;
+  padding-left: 6px;
+}
+
+@keyframes ct-bounce {
+  0%, 60%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-0.18em) rotate(-4deg); }
+  45% { transform: translateY(0) scale(1.06, 0.94); }
+}
+
+@keyframes ct-look {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(0.12em, -0.05em); }
+  45% { transform: translate(-0.12em, 0.04em); }
+  70% { transform: translate(0.1em, 0.08em); }
+}
+
+@keyframes ct-lid {
+  0%, 92%, 100% { transform: scaleY(0); }
+  95% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-logo *,
+  .ct-logo *::after {
+    animation: none !important;
+  }
+}

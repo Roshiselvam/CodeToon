@@ -1,0 +1,60 @@
+.ct-workspace {
+  .console-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-top: 1px solid #293047;
+    background: #131a2a;
+    animation: ct-input-glow 1.6s ease-in-out infinite;
+  }
+
+  .console-prompt {
+    color: #7dffc4;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+  }
+
+  .console-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid #7058e8;
+    background: #0f1524;
+    color: #e6e9f2;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .console-input input:focus {
+    box-shadow: 0 0 0 3px rgba(112, 88, 232, 0.35);
+  }
+
+  .console-input button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #d3d8e6;
+    background: #252e43;
+    border: 1px solid #3a4560;
+  }
+
+  .console-input button:hover {
+    border-color: #7058e8;
+  }
+}
+
+@keyframes ct-input-glow {
+  0%, 100% { background: #131a2a; }
+  50% { background: #1a2140; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-workspace .console-input {
+    animation: none;
+  }
+}

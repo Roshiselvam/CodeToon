@@ -1,12 +1,14 @@
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import Login from "./Login.jsx";
 import Register from "./Register.jsx";
 import Dashboard from "./Dashboard.jsx";
-import Workspace from "./Workspace.jsx";
-import Explainer from "./Explainer.jsx";
-import Visualizer from "./Visualizer.jsx";
-import MovieStudio from "./MovieStudio.jsx";
+
+const Workspace = React.lazy(() => import("./Workspace.jsx"));
+const Explainer = React.lazy(() => import("./Explainer.jsx"));
+const Visualizer = React.lazy(() => import("./Visualizer.jsx"));
+const MovieStudio = React.lazy(() => import("./MovieStudio.jsx"));
+const LearningCenter = React.lazy(() => import("./LearningCenter.jsx"));
 
 export default function App() {
   const { user, loading, signOut } = useAuth();
@@ -14,7 +16,9 @@ export default function App() {
   const [authPage, setAuthPage] = useState("login");
   const [page, setPage] = useState("dashboard");
   const [logoutError, setLogoutError] = useState("");
+  const [editorDraft, setEditorDraft] = useState(null);
   const [explainerDraft, setExplainerDraft] = useState(null);
+  const [learningStart, setLearningStart] = useState(null);
 
   // Check authentication status
   if (loading) {
@@ -45,18 +49,27 @@ export default function App() {
     } else {
       setAuthPage("login");
       setPage("dashboard");
+      setEditorDraft(null);
       setExplainerDraft(null);
+      setLearningStart(null);
     }
   };
 
-  // Move between pages from the sidebar (a fresh start for the Explainer)
   const handleNavigate = (nextPage) => {
-    if (nextPage !== "explainer") {
-      setExplainerDraft(null);
-    } else {
-      setExplainerDraft(null);
-    }
+    setEditorDraft(null);
+    setExplainerDraft(null);
+    setLearningStart(null);
     setPage(nextPage);
+  };
+
+  const handleOpenEditor = (language, code) => {
+    handleNavigate("editor");
+    setEditorDraft({ language, code });
+  };
+
+  const handleResumeLearning = (lesson) => {
+    handleNavigate("learn");
+    setLearningStart(lesson);
   };
 
   // Open the Explainer with the code from the editor
@@ -70,39 +83,54 @@ export default function App() {
     <>
       {logoutError && <div style={styles.errorBanner}>{logoutError}</div>}
 
-      {page === "editor" ? (
-        <Workspace
-          user={user}
-          onNavigate={handleNavigate}
-          onExplainCode={handleExplainCode}
-          onLogout={handleLogout}
-        />
-      ) : page === "explainer" ? (
-        <Explainer
-          user={user}
-          draft={explainerDraft}
-          onNavigate={handleNavigate}
-          onLogout={handleLogout}
-        />
-      ) : page === "visualizer" ? (
-        <Visualizer
-          user={user}
-          onNavigate={handleNavigate}
-          onLogout={handleLogout}
-        />
-      ) : page === "movie" ? (
-        <MovieStudio
-          user={user}
-          onNavigate={handleNavigate}
-          onLogout={handleLogout}
-        />
-      ) : (
-        <Dashboard
-          user={user}
-          onNavigate={handleNavigate}
-          onLogout={handleLogout}
-        />
-      )}
+      <Suspense fallback={<div style={styles.center}><h2>Loading...</h2></div>}>
+        {page === "editor" ? (
+          <Workspace
+            key={user.id}
+            user={user}
+            draft={editorDraft}
+            onNavigate={handleNavigate}
+            onExplainCode={handleExplainCode}
+            onLogout={handleLogout}
+          />
+        ) : page === "explainer" ? (
+          <Explainer
+            user={user}
+            draft={explainerDraft}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : page === "visualizer" ? (
+          <Visualizer
+            user={user}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : page === "movie" ? (
+          <MovieStudio
+            user={user}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : page === "learn" ? (
+          <LearningCenter
+            key={user.id}
+            user={user}
+            initialLesson={learningStart}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+            onOpenEditor={handleOpenEditor}
+            onExplainCode={handleExplainCode}
+          />
+        ) : (
+          <Dashboard
+            user={user}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+            onResumeLearning={handleResumeLearning}
+          />
+        )}
+      </Suspense>
     </>
   );
 }

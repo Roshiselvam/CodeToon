@@ -156,7 +156,11 @@ ok("float(input())", r.ok && r.output === "2.5\n5.0\n", JSON.stringify(r.output)
 r = traceSimple("python", "x = input()\nprint(x)\ny = input()\nprint(y)\n", "a\n\n");
 ok("blank line is a value", r.ok && r.output === "a\na\n\n\n", JSON.stringify(r.output));
 r = traceSimple("c", "int main(){ int x; scanf(\"%d\", &x); }", "5");
-ok("C scanf still unsupported (Step 2)", !r.ok && /input/.test(r.reason), r.reason);
+ok(
+  "C scanf stores the input in x",
+  r.ok === true && r.timeline.some((event) => event.name === "x" && event.value === "5"),
+  r.reason || JSON.stringify(r.timeline)
+);
 
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

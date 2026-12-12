@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { id: "editor", icon: "💻", label: "Code Editor" },
   { id: "explainer", icon: "🧠", label: "AI Explainer" },
   { id: "movie", icon: "🎬", label: "3D Movie" },
-  { id: "learn", icon: "📚", label: "Learning Center", soon: true },
+  { id: "learn", icon: "📚", label: "Learning Center" },
 ];
 
 export default function Sidebar({ user, page, onNavigate, onLogout }) {

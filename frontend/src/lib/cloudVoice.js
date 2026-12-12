@@ -6,10 +6,9 @@
 //   preloadCloudVoice(texts)    loads the audio of many sentences ahead of time, so a movie
 //                               never waits for the server in the middle of a scene
 
+import { API_BASE } from "./apiConfig.js";
 import { supabase } from "./supabase";
 import { tamilizeEnglish } from "./speechText.js";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const urlCache = new Map(); // "lang|sentence" -> blob URL, so preload, Prev and replay are instant
 const inflight = new Map(); // "lang|sentence" -> promise of the blob URL (the same sentence is never requested twice at once)
@@ -76,7 +75,7 @@ async function fetchOnce(text, lang) {
 
   let response;
   try {
-    response = await fetch(`${API_URL}/api/tts`, {
+    response = await fetch(`${API_BASE}/api/tts`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ text, lang }),

@@ -9,13 +9,13 @@ import { synthesizeSpeech } from "../services/geminiTts.js";
 
 const router = Router();
 
-const KNOWN = ["elevenlabs", "sarvam", "google", "gemini", "edge"];
+const KNOWN = ["sarvam", "google", "gemini", "edge"];
 
 // Tamil / Tanglish provider (first choice)
 const requested = String(process.env.TTS_PROVIDER || "edge").toLowerCase();
 const provider = KNOWN.includes(requested) ? requested : "edge";
 
-// English never uses the credit-limited voice: ElevenLabs credits are spent ONLY on Tamil.
+// English provider (first choice)
 const requestedEnglish = String(process.env.TTS_PROVIDER_ENGLISH || "edge").toLowerCase();
 const englishProvider = KNOWN.includes(requestedEnglish) ? requestedEnglish : "edge";
 
@@ -77,11 +77,6 @@ async function synthesizeWith(name, args) {
   }
 
   try {
-    if (name === "elevenlabs") {
-      const { synthesizeElevenLabsSpeech } = await import("../services/elevenlabsTts.js");
-      return await synthesizeElevenLabsSpeech(args);
-    }
-
     if (name === "sarvam") {
       const { synthesizeSarvamSpeech } = await import("../services/sarvamTts.js");
       return await synthesizeSarvamSpeech(args);
@@ -126,7 +121,7 @@ async function synthesize(args) {
   return last;
 }
 
-// POST /api/tts   body: { text, lang }   -> audio (mp3 from ElevenLabs/Edge, wav from Gemini)
+// POST /api/tts   body: { text, lang }   -> audio
 router.post("/", requireSupabaseUser, ttsLimiter, async (req, res) => {
   const { text, lang = "tamil" } = req.body || {};
   const dailyLimit = Number(process.env.DAILY_TTS_LIMIT || (providerFor(lang) === "gemini" ? 300 : 5000));

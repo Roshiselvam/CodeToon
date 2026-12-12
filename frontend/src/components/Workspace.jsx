@@ -49,14 +49,20 @@ function loadSavedCode(userId, language) {
 
 export default function Workspace({
   user,
+  draft,
   onNavigate,
   onExplainCode,
   onLogout,
 }) {
+  const [initialDraft] = useState(() =>
+    languageOrder.includes(draft?.language) && typeof draft.code === "string" ? draft : null
+  );
+  const [language, setLanguage] = useState(initialDraft?.language ?? "python");
+
   const containerRef = useRef(null);
   const editorRef = useRef(null);
   const modelsRef = useRef({});
-  const languageRef = useRef("python");
+  const languageRef = useRef(language);
   const saveRef = useRef(null);
   const runRef = useRef(null);
   const runnerRef = useRef(null);
@@ -65,7 +71,6 @@ export default function Workspace({
   const noticeTimerRef = useRef(null);
   const consoleInputRef = useRef(null);
 
-  const [language, setLanguage] = useState("python");
   const [output, setOutput] = useState({ status: "idle", text: "" });
   const [notice, setNotice] = useState("");
   const [running, setRunning] = useState(false);
@@ -103,8 +108,10 @@ export default function Workspace({
     const models = {};
 
     for (const id of languageOrder) {
-      const saved = loadSavedCode(user.id, id);
-      models[id] = monaco.editor.createModel(saved ?? examples[id], id);
+      const code = initialDraft?.language === id
+        ? initialDraft.code
+        : loadSavedCode(user.id, id) ?? examples[id];
+      models[id] = monaco.editor.createModel(code, id);
     }
 
     modelsRef.current = models;
@@ -143,7 +150,7 @@ export default function Workspace({
       modelsRef.current = {};
       clearTimeout(noticeTimerRef.current);
     };
-  }, [user.id]);
+  }, [user.id, initialDraft]);
 
   // ---------- helpers ----------
 

@@ -314,6 +314,15 @@
     margin-bottom: 14px;
   }
 
+  .dash-learning-card {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+  }
+
+  .dash-learning-card h3 { font-size: 14px; }
+  .dash-learning-card p { color: #aeb6cc; font-size: 12px; }
+
   .profile-card {
     text-align: center;
   }

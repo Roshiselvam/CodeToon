@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Sidebar from "./Sidebar.jsx";
+import { courses, getCourseTopics } from "../data/learn/index.js";
+import { loadLearnProgress } from "../lib/learnProgress.js";
 import { getDisplayName, getInitials } from "../lib/userInfo";
 import "../css/workspace.css";
 import "../css/dashboard.css";
@@ -136,7 +138,7 @@ function formatDate(value) {
   });
 }
 
-export default function Dashboard({ user, onNavigate, onLogout }) {
+export default function Dashboard({ user, onNavigate, onLogout, onResumeLearning }) {
   const name = getDisplayName(user);
   const typed = useTypewriter(TAGLINES);
   const [ringReady, setRingReady] = useState(false);
@@ -174,6 +176,9 @@ try {
   const ringOffset = ringReady
     ? RING_CIRCUMFERENCE * (1 - percent / 100)
     : RING_CIRCUMFERENCE;
+  const { lastOpened } = loadLearnProgress(user.id);
+  const lastCourse = courses.find(({ id }) => id === lastOpened?.courseId);
+  const lastTopic = lastCourse && getCourseTopics(lastCourse.id).find(({ id }) => id === lastOpened.lessonId);
 
   return (
     <div className="ct-workspace ct-dashboard">
@@ -286,6 +291,18 @@ try {
                 <span>Member since</span>
                 <strong>{formatDate(user.created_at)}</strong>
               </div>
+            </div>
+
+            <div className="side-card dash-learning-card">
+              <h3>{lastTopic ? "Continue learning" : "Learning Center"}</h3>
+              {lastTopic && <p>{lastCourse.title} · {lastTopic.title}</p>}
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => lastTopic ? onResumeLearning(lastOpened) : onNavigate("learn")}
+              >
+                {lastTopic ? "Resume lesson" : "Browse courses"}
+              </button>
             </div>
 
             <div className="side-card">

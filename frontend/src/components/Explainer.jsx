@@ -8,7 +8,7 @@ import {
   languageOrder,
 } from "../lib/monacoSetup";
 import { supabase } from "../lib/supabase";
-import { API_URL } from "../js/api.js";
+import { API_BASE } from "../lib/apiConfig.js";
 import "../css/workspace.css";
 import "../css/explain.css";
 import "../css/explainer.css";
@@ -74,7 +74,7 @@ async function postToBackend(path, payload, signal) {
     throw new Error("Please log in again to use the AI explainer.");
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(`${API_BASE}${path}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -307,7 +307,7 @@ export default function Explainer({ user, draft, onNavigate, onLogout }) {
 
     try {
       const body = await postToBackend(
-        "/explain",
+        "/api/explain",
         { language: languageRef.current, code, answerLanguage: lang },
         timed.controller.signal
       );
@@ -379,7 +379,7 @@ export default function Explainer({ user, draft, onNavigate, onLogout }) {
 
     try {
       const body = await postToBackend(
-        "/explain/ask",
+        "/api/explain/ask",
         {
           language: languageRef.current,
           code,

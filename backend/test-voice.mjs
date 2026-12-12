@@ -15,14 +15,13 @@ const text = process.argv[2] || "வணக்கம்! இன்று நா�
 console.log(`Provider from .env: ${provider}`);
 
 const loaders = {
-  elevenlabs: async () => (await import("./src/services/elevenlabsTts.js")).synthesizeElevenLabsSpeech,
   sarvam: async () => (await import("./src/services/sarvamTts.js")).synthesizeSarvamSpeech,
   google: async () => (await import("./src/services/googleTts.js")).synthesizeGoogleSpeech,
   edge: async () => (await import("./src/services/edgeTts.js")).synthesizeEdgeSpeech,
 };
 
 if (!loaders[provider]) {
-  console.log('This test knows: elevenlabs, sarvam, google, edge. (For "gemini" use the app.)');
+  console.log('This test knows: sarvam, google, edge. (For "gemini" use the app.)');
   process.exit(1);
 }
 

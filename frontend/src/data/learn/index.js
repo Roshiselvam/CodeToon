@@ -1,4 +1,6 @@
 import pythonTopics from "./python/topics.js";
+import javascriptTopics from "./javascript/topics.js";
+import cTopics from "./c/topics.js";
 
 export const courses = [
   { id: "python", title: "Python", icon: "Py", description: "Write short programs and see what each line does.", color: "#a998ff" },
@@ -10,7 +12,7 @@ export const courses = [
   { id: "css", title: "CSS", icon: "{ }", description: "Style a web page and make it fit different screen sizes.", color: "#83e5c0" },
 ];
 
-const topicsByCourse = { python: pythonTopics };
+const topicsByCourse = { python: pythonTopics, javascript: javascriptTopics, c: cTopics };
 
 export function getCourseTopics(courseId) {
   return topicsByCourse[courseId] ?? [];

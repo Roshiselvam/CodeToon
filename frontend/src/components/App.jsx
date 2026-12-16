@@ -1,4 +1,4 @@
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import Login from "./Login.jsx";
 import Register from "./Register.jsx";
@@ -9,16 +9,40 @@ const Explainer = React.lazy(() => import("./Explainer.jsx"));
 const Visualizer = React.lazy(() => import("./Visualizer.jsx"));
 const MovieStudio = React.lazy(() => import("./MovieStudio.jsx"));
 const LearningCenter = React.lazy(() => import("./LearningCenter.jsx"));
+const VALID_PAGES = new Set(["dashboard", "editor", "explainer", "visualizer", "movie", "learn"]);
+
+function pageFromLocation() {
+  const hashPage = window.location.hash.match(/^#\/([^/?#]+)/)?.[1];
+  return VALID_PAGES.has(hashPage) ? hashPage : "dashboard";
+}
 
 export default function App() {
   const { user, loading, signOut } = useAuth();
 
   const [authPage, setAuthPage] = useState("login");
-  const [page, setPage] = useState("dashboard");
+  const [page, setPage] = useState(() => pageFromLocation());
   const [logoutError, setLogoutError] = useState("");
   const [editorDraft, setEditorDraft] = useState(null);
   const [explainerDraft, setExplainerDraft] = useState(null);
   const [learningStart, setLearningStart] = useState(null);
+
+  useEffect(() => {
+    if (loading || !user) return undefined;
+
+    const initialPage = pageFromLocation();
+    window.history.replaceState({ codetoon: true, page: initialPage }, "", "#/" + initialPage);
+    setPage(initialPage);
+
+    const handlePopState = (event) => {
+      const nextPage = VALID_PAGES.has(event.state?.page) ? event.state.page : pageFromLocation();
+      setEditorDraft(null);
+      setExplainerDraft(null);
+      setLearningStart(null);
+      setPage(nextPage);
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [loading, user]);
 
   // Check authentication status
   if (loading) {
@@ -52,14 +76,17 @@ export default function App() {
       setEditorDraft(null);
       setExplainerDraft(null);
       setLearningStart(null);
+      window.history.replaceState(null, "", "#/login");
     }
   };
 
   const handleNavigate = (nextPage) => {
+    if (!VALID_PAGES.has(nextPage)) return;
     setEditorDraft(null);
     setExplainerDraft(null);
     setLearningStart(null);
     setPage(nextPage);
+    window.history.pushState({ codetoon: true, page: nextPage }, "", "#/" + nextPage);
   };
 
   const handleOpenEditor = (language, code) => {
@@ -76,6 +103,7 @@ export default function App() {
   const handleExplainCode = (language, code) => {
     setExplainerDraft({ language, code });
     setPage("explainer");
+    window.history.pushState({ codetoon: true, page: "explainer" }, "", "#/explainer");
   };
 
   // Protected application

@@ -15,8 +15,10 @@ export default defineConfig({
     host: "localhost",
     port: 5173,
     headers: isolationHeaders,
+    allowedHosts: ['.ngrok-free.app'],
   },
   preview: {
     headers: isolationHeaders,
+    allowedHosts: ['.ngrok-free.app'],
   },
 });

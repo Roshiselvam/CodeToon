@@ -19,6 +19,7 @@ export default function MovieStudio({ user, onNavigate, onLogout }) {
   const [editing, setEditing] = useState(true); // true = textarea, false = highlighted code
   const [inputText, setInputText] = useState(""); // values the program reads (one per line)
   const [needsInput, setNeedsInput] = useState(false);
+  const [mobileMovieOpen, setMobileMovieOpen] = useState(true);
   const inputRef = useRef(null);
 
   function handleLanguage(next) {
@@ -128,7 +129,10 @@ export default function MovieStudio({ user, onNavigate, onLogout }) {
         </header>
 
         <div className="mv-layout">
-          <div>
+          <div className={mobileMovieOpen ? "mobile-movie-code-open" : "mobile-movie-code-collapsed"}>
+            <button type="button" className="mobile-movie-code-toggle" onClick={() => setMobileMovieOpen((open) => !open)} aria-expanded={mobileMovieOpen}>
+              {mobileMovieOpen ? "Hide code panel" : "Show code panel"}
+            </button>
             <div className="mv-card">
               <div className="mv-head">
                 <strong>Your code</strong>

@@ -77,6 +77,8 @@ export default function Workspace({
   const [stdin, setStdin] = useState("");
   const [waitingInput, setWaitingInput] = useState(false);
   const [consoleInput, setConsoleInput] = useState("");
+  const [mobilePanel, setMobilePanel] = useState("code");
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
 
   // Remember that this user has opened the editor (used by the dashboard checklist)
   useEffect(() => {
@@ -122,7 +124,7 @@ export default function Workspace({
       automaticLayout: true,
       fontSize: 14,
       fontFamily: "Consolas, monospace",
-      minimap: { enabled: true },
+      minimap: { enabled: !window.matchMedia("(max-width: 900px)").matches },
       scrollBeyondLastLine: false,
       roundedSelection: true,
       padding: { top: 18 },
@@ -143,7 +145,14 @@ export default function Workspace({
 
     editorRef.current = editor;
 
+    const viewport = window.visualViewport;
+    const relayout = () => editor.layout();
+    viewport?.addEventListener("resize", relayout);
+    viewport?.addEventListener("scroll", relayout);
+
     return () => {
+      viewport?.removeEventListener("resize", relayout);
+      viewport?.removeEventListener("scroll", relayout);
       editor.dispose();
       Object.values(models).forEach((model) => model.dispose());
       editorRef.current = null;
@@ -330,6 +339,7 @@ export default function Workspace({
         setWaitingInput(false);
         setConsoleInput("");
         setOutput({ status, text });
+        if (window.matchMedia("(max-width: 900px)").matches) setMobilePanel("output");
 
         if (status === "success") {
           try {
@@ -416,6 +426,18 @@ export default function Workspace({
           </div>
         </header>
 
+        <div className="mobile-editor-tabs" role="tablist" aria-label="Editor panels">
+          {[
+            ["code", "Code"],
+            ["input", "Input"],
+            ["output", "Output"],
+          ].map(([id, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={mobilePanel === id} className={mobilePanel === id ? "active" : ""} onClick={() => setMobilePanel(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div className="editor-toolbar">
           <div className="file-info">
             <span className="file-icon">📄</span>
@@ -423,7 +445,7 @@ export default function Workspace({
             {notice && <span className="toolbar-notice">{notice}</span>}
           </div>
 
-          <div className="toolbar-actions">
+          <div className={"toolbar-actions" + (mobileToolsOpen ? " mobile-tools-open" : "")}>
             <select
               value={language}
               onChange={handleLanguageChange}
@@ -435,6 +457,9 @@ export default function Workspace({
                 </option>
               ))}
             </select>
+            <button type="button" className="mobile-tools-toggle" aria-expanded={mobileToolsOpen} onClick={() => setMobileToolsOpen((open) => !open)}>
+              {mobileToolsOpen ? "Close" : "•••"}
+            </button>
 
             <button className="secondary-button" onClick={handleFormat}>
               Format
@@ -480,7 +505,7 @@ export default function Workspace({
           </div>
         </div>
 
-        <div className="editor-panel">
+        <div className={"editor-panel mobile-editor-panel mobile-panel-" + mobilePanel}>
           <div className="panel-heading">
             <span>EDITOR</span>
             <span id="language-status">{languageInfo[language].label}</span>
@@ -489,7 +514,7 @@ export default function Workspace({
           <div id="editor-container" ref={containerRef}></div>
         </div>
 
-        <div className="input-panel">
+        <div className={"input-panel mobile-editor-panel mobile-panel-" + mobilePanel}>
           <div className="input-header">
             <strong>INPUT</strong>
             <small>
@@ -510,7 +535,7 @@ export default function Workspace({
           />
         </div>
 
-        <div className="output-panel">
+        <div className={"output-panel mobile-editor-panel mobile-panel-" + mobilePanel}>
           <div className="output-header">
             <div>
               <span className="output-icon">▸</span>

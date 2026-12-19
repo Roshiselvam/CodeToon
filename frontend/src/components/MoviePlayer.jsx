@@ -133,6 +133,7 @@ export default function MoviePlayer({ script, onLine }) {
       return undefined;
     }
 
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.matchMedia("(max-width: 900px)").matches ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     const engine = new MovieEngine({ renderer });
     engineRef.current = engine;

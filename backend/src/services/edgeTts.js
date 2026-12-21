@@ -99,7 +99,7 @@ function remember(key, audio) {
 export async function synthesizeEdgeSpeech({ text, lang = "tamil" }) {
   const voice = voiceFor(lang);
   const timeoutMs = Number(process.env.EDGE_TTS_TIMEOUT_MS || 20000);
-  const key = crypto.createHash("sha1").update(`edge|${voice}|${text}`).digest("hex");
+  const key = crypto.createHash("sha1").update(`edge|${voice}|${lang}|${text}`).digest("hex");
   const mime = "audio/mpeg";
 
   if (memory.has(key)) return { ok: true, audio: memory.get(key), mime, cached: true };

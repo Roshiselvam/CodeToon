@@ -34,7 +34,19 @@ export function pcmToWav(pcm, sampleRate = 24000) {
   return Buffer.concat([header, pcm]);
 }
 
-// Returns { ok: true, wav, cached } or { ok: false, kind: "config" | "busy" | "blocked", message }
+export function normalizeGeminiError(status, detail = "") {
+  const text = String(detail);
+  if (status === 429 || /RESOURCE_EXHAUSTED|quota|rate.?limit|exceeded/i.test(text)) {
+    return { kind: "limit", message: "The Gemini voice limit has been reached.", detail: text };
+  }
+  if (status === 401 || status === 403 || /api.?key|unauthori[sz]|forbidden|invalid key/i.test(text)) {
+    return { kind: "config", message: "The Gemini voice is not configured correctly.", detail: text };
+  }
+  if (status >= 400 && status < 500) return { kind: "blocked", message: "The voice service could not read this text.", detail: text };
+  return { kind: "busy", message: "The voice service is busy.", detail: text };
+}
+
+// Returns { ok: true, wav, cached } or { ok: false, kind, message }
 export async function synthesizeSpeech({ text, lang = "tamil" }) {
   const { GEMINI_API_KEY } = process.env;
   const model = process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-lite-tts";
@@ -46,7 +58,7 @@ export async function synthesizeSpeech({ text, lang = "tamil" }) {
     return { ok: false, kind: "config", message: "GEMINI_API_KEY is missing in .env" };
   }
 
-  const key = crypto.createHash("sha1").update(`${model}|${voiceName}|${languageCode}|${text}`).digest("hex");
+  const key = crypto.createHash("sha1").update(`gemini|${model}|${voiceName}|${lang}|${languageCode}|${text}`).digest("hex");
 
   if (cache.has(key)) return { ok: true, wav: cache.get(key), cached: true };
 
@@ -74,7 +86,7 @@ export async function synthesizeSpeech({ text, lang = "tamil" }) {
 
     if (!response.ok) {
       console.error(`Gemini TTS (${model}) error ${response.status}:`, raw.slice(0, 300));
-      return { ok: false, kind: "busy", message: "The voice service is busy." };
+      return { ok: false, ...normalizeGeminiError(response.status, raw) };
     }
 
     const data = JSON.parse(raw);

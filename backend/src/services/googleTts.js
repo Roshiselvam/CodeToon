@@ -128,7 +128,7 @@ export async function synthesizeGoogleSpeech({ text, lang = "tamil" }) {
   const voice = voiceFor(lang);
   const timeoutMs = Number(process.env.GOOGLE_TTS_TIMEOUT_MS || 20000);
   const monthlyLimit = Number(process.env.TTS_MONTHLY_CHAR_LIMIT || 900000);
-  const key = crypto.createHash("sha1").update(`google|${voice.name}|${text}`).digest("hex");
+  const key = crypto.createHash("sha1").update(`google|${voice.name}|${lang}|${text}`).digest("hex");
   const mime = "audio/mpeg";
 
   // Saved sentences cost nothing and need no key

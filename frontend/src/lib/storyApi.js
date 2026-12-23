@@ -1,6 +1,6 @@
 
 import { API_BASE } from "./apiConfig.js";
-import { supabase } from "./supabase";
+import { getAccessToken } from "./authToken.js";
 
 export async function requestStory({
   language,
@@ -9,8 +9,7 @@ export async function requestStory({
   output,
   timeline,
 }) {
-  const { data } = await supabase.auth.getSession();
-  const token = data?.session?.access_token;
+  const token = await getAccessToken();
 
   if (!token) {
     throw new Error("Please log in again.");

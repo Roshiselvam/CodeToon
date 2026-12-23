@@ -7,7 +7,7 @@
 //                               never waits for the server in the middle of a scene
 
 import { API_BASE } from "./apiConfig.js";
-import { supabase } from "./supabase";
+import { getAccessToken, refreshAccessToken } from "./authToken.js";
 import { tamilizeEnglish } from "./speechText.js";
 
 const urlCache = new Map(); // "lang|sentence" -> blob URL, so preload, Prev and replay are instant
@@ -18,8 +18,21 @@ let finishCurrent = null; // resolves the sentence that is playing, so a stopped
 let guardTimer = null; // gives up on a sentence that never ends (not while it is paused)
 let rearmGuard = null;
 let playId = 0;
+let cloudVoiceDisabled = false;
+let noticeHandler = null;
+const reportedFailures = new Set();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export function setCloudVoiceNoticeHandler(handler) {
+  noticeHandler = typeof handler === "function" ? handler : null;
+  return () => { if (noticeHandler === handler) noticeHandler = null; };
+}
+
+export function resetCloudVoiceSession() {
+  cloudVoiceDisabled = false;
+  reportedFailures.clear();
+}
 
 // Tamil voices say English letters wrongly, so English words go in as Tamil script
 function spokenText(text, lang) {
@@ -69,8 +82,8 @@ function failure(message, { fatal = false, status = 0 } = {}) {
 }
 
 async function fetchOnce(text, lang) {
-  const { data } = await supabase.auth.getSession();
-  const token = data && data.session && data.session.access_token;
+  if (cloudVoiceDisabled) throw failure("cloud voice disabled for this session", { fatal: true });
+  const token = await getAccessToken();
   if (!token) throw failure("not logged in", { fatal: true });
 
   let response;
@@ -93,8 +106,7 @@ async function fetchOnce(text, lang) {
     }
 
     const dailyLimit = response.status === 429 && /daily/i.test(message);
-    const fatal = dailyLimit || [400, 401, 403, 500].includes(response.status);
-    throw failure(`voice service ${response.status} ${message}`.trim(), { fatal, status: response.status });
+    throw failure(`voice service ${response.status} ${message}`.trim(), { fatal: dailyLimit || [400, 403, 500].includes(response.status), status: response.status });
   }
 
   return URL.createObjectURL(await response.blob());
@@ -103,12 +115,26 @@ async function fetchOnce(text, lang) {
 // A busy voice service or the per-minute limit is temporary, so try a few times
 async function fetchWithRetry(text, lang) {
   let lastError = null;
+  let refreshed = false;
 
   for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       return await fetchOnce(text, lang);
     } catch (error) {
       lastError = error;
+      if (error.status === 401 && !refreshed) {
+        refreshed = true;
+        try {
+          const token = await refreshAccessToken();
+          if (token) continue;
+        } catch {
+          // The next branch disables cloud voice with a concise user notice.
+        }
+      } else if (error.status === 401) {
+        cloudVoiceDisabled = true;
+        noticeHandler?.("Voice login expired. Using the device voice. Log in again for the better voice.");
+        error.fatal = true;
+      }
       if (error.fatal || attempt === 3) break;
       await sleep(error.status === 429 ? 10000 : 1500 * (attempt + 1));
     }
@@ -121,6 +147,7 @@ async function fetchWithRetry(text, lang) {
 export function getAudioUrl(text, lang = "tamil") {
   const spoken = spokenText(text, lang);
   if (!spoken) return Promise.reject(failure("nothing to read", { fatal: true }));
+  if (cloudVoiceDisabled) return Promise.reject(failure("cloud voice disabled for this session", { fatal: true }));
 
   const key = `${lang}|${spoken}`;
   if (urlCache.has(key)) return Promise.resolve(urlCache.get(key));
@@ -183,7 +210,7 @@ export async function preloadCloudVoice(texts, { lang = "tamil", concurrency = 3
         done += 1;
         if (onProgress && !cancelled()) onProgress(done, total);
       } catch (error) {
-        console.warn("Cloud voice could not be loaded:", error.message);
+        if (!reportedFailures.has(error.message)) { reportedFailures.add(error.message); console.warn("Cloud voice could not be loaded:", error.message); }
         failed = true;
       }
     }
@@ -205,7 +232,7 @@ export async function speakCloud(text, { lang = "tamil", rate = 1 } = {}) {
   try {
     url = await getAudioUrl(text, lang);
   } catch (error) {
-    if (error.message !== "nothing to read") console.warn("Cloud voice failed:", error.message);
+    if (error.message !== "nothing to read" && !reportedFailures.has(error.message)) { reportedFailures.add(error.message); console.warn("Cloud voice failed:", error.message); }
     return false;
   }
 

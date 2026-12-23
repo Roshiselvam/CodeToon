@@ -2,8 +2,17 @@
 
 import { tamilizeEnglish, isTamilVoice } from "./speechText.js";
 import { speakCloud, stopCloudVoice, pauseCloudVoice, resumeCloudVoice } from "./cloudVoice.js";
+import { preloadCloudVoice } from "./cloudVoice.js";
+import { createGuidedNarrator as createGuidedNarratorController } from "./guidedNarrator.js";
+export const createGuidedNarrator = (options = {}) => createGuidedNarratorController({ ...options, speakFn: options.speakFn || speak, preloadFn: options.preloadFn || preloadCloudVoice, cancelFn: cancelSpeech });
 
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+let browserNoticeHandler = null;
+
+export function setBrowserVoiceNoticeHandler(handler) {
+  browserNoticeHandler = typeof handler === "function" ? handler : null;
+  return () => { if (browserNoticeHandler === handler) browserNoticeHandler = null; };
+}
 
 export function speechSupported() {
   return Boolean(synth) && typeof window.SpeechSynthesisUtterance === "function";
@@ -19,8 +28,9 @@ export function watchVoices(callback) {
   const handler = () => callback(synth.getVoices());
   synth.addEventListener("voiceschanged", handler);
   callback(synth.getVoices());
+  const timer = setTimeout(() => callback(synth.getVoices()), 2000);
 
-  return () => synth.removeEventListener("voiceschanged", handler);
+  return () => { clearTimeout(timer); synth.removeEventListener("voiceschanged", handler); };
 }
 
 // Which spoken language each story language needs (Tanglish uses a Tamil voice)
@@ -98,43 +108,62 @@ export async function speak(text, options = {}) {
     const played = await speakCloud(text, { lang: options.cloud, rate: options.rate });
 
     if (played) return true;
-    if (options.noFallback || mine !== generation || !options.voice) return false;
+    if (options.noFallback || mine !== generation) return false;
   }
 
   return speakBrowser(text, options);
 }
 
-function speakBrowser(text, { voice, rate = 0.95, pitch = 1.05 } = {}) {
+async function speakBrowser(text, { voice, cloud, rate = 0.95, pitch = 1.05 } = {}) {
+  if (!speechSupported()) return false;
+  let available = synth.getVoices();
+  if (!available.length) {
+    await new Promise((resolve) => {
+      let done = false;
+      const finish = () => { if (done) return; done = true; synth.removeEventListener("voiceschanged", finish); resolve(); };
+      synth.addEventListener("voiceschanged", finish);
+      setTimeout(finish, 2000);
+    });
+    available = synth.getVoices();
+  }
+
   return new Promise((resolve) => {
     const clean = String(text || "")
       .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "")
       .replace(/\s+/g, " ")
       .trim();
 
-    if (!speechSupported() || !clean) {
+    if (!clean) {
       resolve(false);
       return;
     }
 
     synth.cancel();
 
+    const preferred = voice || voicesFor(cloud === "english" ? "english" : "tamil", available)[0];
+    if (!preferred) {
+      if (cloud !== "english") browserNoticeHandler?.("Tamil voice is not available on this device. Showing captions only.");
+      resolve(false);
+      return;
+    }
+
     // A Tamil voice mispronounces English letters ("age" -> "Aagey"),
     // so English words are handed to it written in Tamil script.
-    const spoken = isTamilVoice(voice) ? tamilizeEnglish(clean) : clean;
+    const spoken = isTamilVoice(preferred) ? tamilizeEnglish(clean) : clean;
 
     const utterance = new SpeechSynthesisUtterance(spoken);
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    }
+    utterance.voice = preferred;
+    utterance.lang = preferred.lang || (cloud === "english" ? "en-IN" : "ta-IN");
     utterance.rate = rate;
     utterance.pitch = pitch;
 
     let finished = false;
 
+    const startedAt = Date.now();
+    const estimated = Math.max(1800, clean.length * 60 / Math.max(rate, 0.5));
     const arm = () => {
       clearTimeout(browserGuard);
-      browserGuard = setTimeout(() => done(false), 25000);
+      browserGuard = setTimeout(() => done(false), Math.max(4000, estimated * 2 + 3000));
     };
 
     const done = (spoken) => {
@@ -151,6 +180,10 @@ function speakBrowser(text, { voice, rate = 0.95, pitch = 1.05 } = {}) {
     utterance.onerror = () => done(false);
 
     // A short pause after cancel() makes some browsers more reliable
-    setTimeout(() => synth.speak(utterance), 60);
+    setTimeout(() => {
+      if (finished) return;
+      if (Date.now() - startedAt > 4000) { done(false); return; }
+      synth.speak(utterance);
+    }, 60);
   });
 }

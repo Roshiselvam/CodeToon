@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { AuthProvider } from "./context/AuthContext";
 import App from "./components/App";
 import Toony from "./components/Toony.jsx";
+import DeveloperCredit from "./components/DeveloperCredit.jsx";
 import "./index.css";
 import "./css/mobile.css";
 
@@ -14,5 +15,6 @@ ReactDOM.createRoot(
       <App />
     </AuthProvider>
     <Toony />
+    <DeveloperCredit />
   </React.StrictMode>
 );

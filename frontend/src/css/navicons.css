@@ -1,0 +1,30 @@
+.nav-icon-tile {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: rgba(146, 120, 255, 0.14);
+  vertical-align: middle;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.nav-icon-dashboard { background: rgba(255, 93, 143, 0.18); }
+.nav-icon-editor { background: rgba(255, 176, 46, 0.18); }
+.nav-icon-explainer { background: rgba(61, 214, 163, 0.18); }
+.nav-icon-movie { background: rgba(76, 201, 240, 0.18); }
+.nav-icon-learn { background: rgba(199, 125, 255, 0.18); }
+.nav-icon-visualizer { background: rgba(255, 210, 63, 0.18); }
+.nav-icon-flowchart { background: rgba(255, 143, 177, 0.18); }
+.nav-icon-debug { background: rgba(155, 229, 100, 0.18); }
+.nav-icon { width: 32px; height: 32px; overflow: visible; }
+.nav-pupils { transform-box: fill-box; transform-origin: center; animation: nav-look 6s ease-in-out infinite; }
+.nav-toon-eyes { transform-box: fill-box; transform-origin: center; animation: nav-blink 5.2s ease-in-out infinite; }
+.nav-item:hover .nav-icon-tile, .mobile-tab-bar button:hover .nav-icon-tile, .mobile-more-panel button:hover .nav-icon-tile { transform: translateY(-3px) rotate(-3deg); }
+.nav-item.active .nav-icon-tile { transform: translateY(-2px) scale(1.06); background: rgba(169, 152, 255, 0.25); }
+.nav-item { display: flex !important; align-items: center; }
+.nav-more-dots { font-size: 22px; line-height: 1; letter-spacing: 2px; }
+.mobile-more-panel .nav-icon-tile { flex: 0 0 40px; }
+@keyframes nav-look { 0%,100% { transform: translate(0, 0); } 25% { transform: translate(1px, -0.5px); } 55% { transform: translate(-1px, 0.5px); } 78% { transform: translate(0.5px, 1px); } }
+@keyframes nav-blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) { .nav-pupils, .nav-toon-eyes, .nav-icon-tile { animation: none !important; transition: none !important; } }

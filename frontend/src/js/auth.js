@@ -2,6 +2,8 @@
 const TOKEN_KEY = "codetoon_token";
 const USER_KEY = "codetoon_user";
 
+import { getAccessToken } from "../lib/authToken.js";
+
 // Save authenticated session
 export function saveSession(token, user) {
     if (!token || !user) {
@@ -50,7 +52,7 @@ export function logout() {
 
 // Protect dashboard
 export async function requireAuth() {
-    const token = getToken();
+    const token = await getAccessToken() || getToken();
 
     if (!token) {
         window.location.replace("/login.html");

@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "check:tts": "node scripts/check-tts.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

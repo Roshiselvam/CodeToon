@@ -1,16 +1,18 @@
 import React from "react";
 import Logo from "./Logo.jsx";
+import { getNavIcon } from "./NavIcons.jsx";
 import { getDisplayName, getInitials } from "../lib/userInfo";
 import "../css/workspace.css";
 import "../css/sidebar.css";
+import "../css/navicons.css";
 
 export const NAV_ITEMS = [
-  { id: "dashboard", icon: "ðŸ ", label: "Dashboard" },
-  { id: "editor", icon: "ðŸ’»", label: "Code Editor" },
-  { id: "explainer", icon: "ðŸ§ ", label: "AI Explainer" },
-  { id: "movie", icon: "ðŸŽ¬", label: "3D Movie" },
-  { id: "learn", icon: "ðŸ“š", label: "Learning Center" },
-  { id: "visualizer", icon: "ðŸ“Š", label: "Algorithm Visualizer", mobileOnly: true },
+  { id: "dashboard", label: "Dashboard" },
+  { id: "editor", label: "Code Editor" },
+  { id: "explainer", label: "AI Explainer" },
+  { id: "movie", label: "3D Movie" },
+  { id: "learn", label: "Learning Center" },
+  { id: "algo", label: "Algorithm Visualizer", mobileOnly: true },
 ];
 
 export default function Sidebar({ user, page, onNavigate, onLogout }) {
@@ -32,18 +34,18 @@ export default function Sidebar({ user, page, onNavigate, onLogout }) {
           else onNavigate("dashboard");
         }}>←</button>
         <strong>{pageTitle}</strong>
-        <div className="mobile-user-avatar" aria-label={"Signed in as " + name}>{getInitials(name)}</div>
+        <div className="mobile-user-avatar" aria-label={`Signed in as ${name}`}>{getInitials(name)}</div>
       </div>
 
       <aside className="sidebar">
         <div className="ct-sidebar-logo"><Logo size="md" /></div>
         <div className="section-label">MENU</div>
         {NAV_ITEMS.map((item) => (
-          <a key={item.id} href={"#/" + item.id} className={"nav-item" + (item.mobileOnly ? " mobile-only-nav" : "") + (page === item.id ? " active" : "") + (item.soon ? " disabled" : "")} onClick={(e) => {
+          <a key={item.id} href={`#/${item.id}`} className={`nav-item${item.mobileOnly ? " mobile-only-nav" : ""}${page === item.id ? " active" : ""}${item.soon ? " disabled" : ""}`} onClick={(e) => {
             e.preventDefault();
             if (!item.soon) onNavigate(item.id);
           }}>
-            <span>{item.icon}</span>{item.label}{item.soon && <em className="soon-tag">Soon</em>}
+            <span className={`nav-icon-tile nav-icon-${item.id}`} aria-hidden="true">{getNavIcon(item.id)}</span>{item.label}{item.soon && <em className="soon-tag">Soon</em>}
           </a>
         ))}
         <div className="sidebar-bottom">
@@ -58,12 +60,12 @@ export default function Sidebar({ user, page, onNavigate, onLogout }) {
       <nav className="mobile-tab-bar" aria-label="Mobile navigation">
         {primaryItems.map((item) => (
           <button key={item.id} type="button" className={page === item.id ? "active" : ""} aria-current={page === item.id ? "page" : undefined} onClick={() => onNavigate(item.id)}>
-            <span aria-hidden="true">{item.icon}</span>
+            <span className={`nav-icon-tile nav-icon-${item.id}`} aria-hidden="true">{getNavIcon(item.id)}</span>
             <small>{item.id === "dashboard" ? "Home" : item.id === "editor" ? "Editor" : item.id === "explainer" ? "Explain" : "Learn"}</small>
           </button>
         ))}
         <button type="button" className="mobile-more-trigger" aria-haspopup="dialog" aria-controls="mobile-more-sheet" onClick={() => document.getElementById("mobile-more-sheet")?.showModal()}>
-          <span aria-hidden="true">•••</span><small>More</small>
+          <span className="nav-more-dots" aria-hidden="true">•••</span><small>More</small>
         </button>
       </nav>
 
@@ -79,7 +81,7 @@ export default function Sidebar({ user, page, onNavigate, onLogout }) {
             <button key={item.id} type="button" onClick={() => {
               document.getElementById("mobile-more-sheet")?.close();
               onNavigate(item.id);
-            }}><span aria-hidden="true">{item.icon}</span>{item.label}</button>
+            }}><span className={`nav-icon-tile nav-icon-${item.id}`} aria-hidden="true">{getNavIcon(item.id)}</span>{item.label}</button>
           ))}
           <button type="button" onClick={handleLogout}>↪ Logout</button>
         </div>

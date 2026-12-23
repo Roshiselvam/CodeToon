@@ -1,0 +1,21 @@
+.developer-credit {
+  position: fixed;
+  right: 12px;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 900;
+  color: rgba(235, 231, 255, 0.72);
+  font-size: 11px;
+  line-height: 1.2;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.developer-credit span { color: #4cc9f0; margin-right: 3px; }
+.developer-credit strong { color: #c7b9ff; font-weight: 700; }
+@media (max-width: 900px) {
+  .developer-credit { right: 12px; bottom: calc(72px + env(safe-area-inset-bottom) + 4px); }
+}
+@media (min-width: 481px) and (max-width: 900px) {
+  .developer-credit { right: 128px; }
+}

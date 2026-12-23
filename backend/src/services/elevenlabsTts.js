@@ -38,7 +38,7 @@ export function normalizeElevenLabsError(error) {
   const status = Number(error?.status || 0);
   const code = String(error?.code || "").toLowerCase();
   const message = String(error?.message || "");
-  if (code === "quota_exceeded" || code === "credits_exhausted" || status === 402 || status === 429 || /quota|credit.{0,20}(used|exceed|limit)|free_users_not_allowed/i.test(message)) {
+  if (code === "quota_exceeded" || code === "credits_exhausted" || code === "free_users_not_allowed" || status === 402 || status === 429 || /quota|credit.{0,20}(used|exceed|limit)|free_users_not_allowed/i.test(message)) {
     return { kind: "limit", message: "The ElevenLabs voice limit has been reached.", detail: message };
   }
   if (status === 401 || status === 403 || code === "free_users_not_allowed" || code === "missing_permissions" || /api.?key|unauthori[sz]|forbidden|invalid voice/i.test(message)) {

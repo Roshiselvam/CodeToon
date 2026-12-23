@@ -38,6 +38,10 @@ function attemptSummary(attempts) {
   return attempts.map((item) => item.provider + "=" + (item.status === "ok" ? "ok" : item.reason || item.status)).join(" → ");
 }
 
+function publicAttempts(attempts = []) {
+  return attempts.map(({ provider, status, reason }) => ({ provider, status, reason: reason || null }));
+}
+
 router.post("/", requireSupabaseUser, ttsLimiter, async (req, res) => {
   const { text, lang = "tamil" } = req.body || {};
   if (!["tamil", "tanglish", "english"].includes(lang)) {
@@ -56,13 +60,13 @@ router.post("/", requireSupabaseUser, ttsLimiter, async (req, res) => {
     if (!result.ok) {
       const status = result.kind === "config" ? 500 : result.kind === "limit" ? 403 : 502;
       const reason = process.env.NODE_ENV === "production" || !result.detail ? "" : ` [${String(result.detail).slice(0, 300)}]`;
-      return res.status(status).json({ success: false, message: `${result.message || "The voice service failed."}${reason}` });
+      return res.status(status).json({ success: false, message: `${result.message || "The voice service failed."}${reason}`, attempts: publicAttempts(result.attempts) });
     }
     res.set({ "Content-Type": result.mime, "Cache-Control": "private, max-age=86400", "X-TTS-Provider": result.provider });
     return res.send(result.audio);
   } catch (error) {
     console.error("TTS request failed:", error.message);
-    return res.status(502).json({ success: false, message: "The voice service failed." });
+    return res.status(502).json({ success: false, message: "The voice service failed.", attempts: [] });
   }
 });
 

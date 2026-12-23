@@ -50,6 +50,8 @@ const FEATURES = [
     icon: "📊",
     title: "Algorithm Visualizer",
     text: "See sorting and searching algorithms come alive.",
+    live: true,
+    page: "algo",
   },
   {
     icon: "🔀",

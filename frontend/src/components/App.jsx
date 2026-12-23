@@ -7,9 +7,10 @@ import Dashboard from "./Dashboard.jsx";
 const Workspace = React.lazy(() => import("./Workspace.jsx"));
 const Explainer = React.lazy(() => import("./Explainer.jsx"));
 const Visualizer = React.lazy(() => import("./Visualizer.jsx"));
+const AlgoVisualizer = React.lazy(() => import("./AlgoVisualizer.jsx"));
 const MovieStudio = React.lazy(() => import("./MovieStudio.jsx"));
 const LearningCenter = React.lazy(() => import("./LearningCenter.jsx"));
-const VALID_PAGES = new Set(["dashboard", "editor", "explainer", "visualizer", "movie", "learn"]);
+const VALID_PAGES = new Set(["dashboard", "editor", "explainer", "visualizer", "algo", "movie", "learn"]);
 
 function pageFromLocation() {
   const hashPage = window.location.hash.match(/^#\/([^/?#]+)/)?.[1];
@@ -130,6 +131,12 @@ export default function App() {
           />
         ) : page === "visualizer" ? (
           <Visualizer
+            user={user}
+            onNavigate={handleNavigate}
+            onLogout={handleLogout}
+          />
+        ) : page === "algo" ? (
+          <AlgoVisualizer
             user={user}
             onNavigate={handleNavigate}
             onLogout={handleLogout}

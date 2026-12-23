@@ -7,7 +7,7 @@ import {
   languageInfo,
   languageOrder,
 } from "../lib/monacoSetup";
-import { supabase } from "../lib/supabase";
+import { getAccessToken } from "../lib/authToken.js";
 import { API_BASE } from "../lib/apiConfig.js";
 import "../css/workspace.css";
 import "../css/explain.css";
@@ -67,8 +67,7 @@ function createTimedController(ms) {
 
 // Send a logged-in request to the backend and return its JSON
 async function postToBackend(path, payload, signal) {
-  const { data: sessionData } = await supabase.auth.getSession();
-  const token = sessionData?.session?.access_token;
+  const token = await getAccessToken();
 
   if (!token) {
     throw new Error("Please log in again to use the AI explainer.");

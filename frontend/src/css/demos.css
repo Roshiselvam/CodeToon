@@ -1,0 +1,52 @@
+.ds-frame-row{position:relative;min-width:0;height:100%;display:grid;align-items:center}
+.dashboard-slider .dashboard-arrow{top:50%;width:32px;height:32px;min-width:32px;min-height:32px}
+.dashboard-slider .dashboard-prev{left:-35px}
+.dashboard-slider .dashboard-next{right:-35px}
+.dashboard-slide{column-gap:52px}
+.dashboard-demo-frame{contain:layout paint;padding:0;overflow:hidden}
+.ds-box,.dashboard-demo-skeleton,.dashboard-demo-poster{width:100%;height:100%;position:relative;min-height:0}
+.ds-stage{position:absolute;top:50%;left:50%;width:800px;height:450px;transform:translate(-50%,-50%) scale(var(--scale,0));background:linear-gradient(130deg,#473477,#16364e);color:#fff;overflow:hidden;font:20px/1.35 system-ui,sans-serif}
+.ds-stage[data-page=editor]{background:linear-gradient(130deg,#98465c,#473578)}
+.ds-stage[data-page=learn]{background:linear-gradient(135deg,#a44980,#513984)}
+.ds-stage[data-page=algo],.ds-stage[data-page=explainer]{background:linear-gradient(130deg,#184772,#166e70)}
+.ds-card,.ds-script{box-sizing:border-box;position:absolute;left:24px;top:26px;width:504px;height:336px;border:3px solid #19162f;border-radius:18px;padding:20px;background:#20283c;box-shadow:0 5px #19162f}
+.ds-stage small{color:#d6c9ff;font-size:16px}
+.ds-stage h3{font-size:31px;margin:10px 0}
+.ds-stage p{color:#eee;font-size:21px}
+.ds-stage pre{margin:12px 0;min-height:100px;font:21px/1.45 Consolas,monospace;white-space:pre-wrap;color:#c5ebff}
+.ds-stage pre span{display:block;padding-inline:5px}
+.ds-lit,.ds-chip.ring{background:#ffd23f;color:#211834;border-radius:5px}
+.ds-action,.ds-chip,.ds-options span,.ds-watch{display:inline-block;padding:7px 14px;border-radius:9px;font-weight:bold;background:#354563;color:white}
+.ds-action,.ds-options .correct{color:#123324;background:#73deb5}
+.ds-stage samp{display:block;color:#8ee9bf;margin-top:10px}
+.ds-stage .ring{outline:4px solid #ffd23f;animation:ds-pulse .4s ease both}
+.ds-stage .press{animation:ds-press .35s ease both}
+.ds-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ds-progress{background:#172034;margin:12px 0;height:8px;border-radius:8px;overflow:hidden}
+.ds-progress i{display:block;height:100%;background:linear-gradient(90deg,#ff6994,#ffd23f,#3dd6a3);transform-origin:left;animation:ds-fill 1s ease both}
+.ds-character,.ds-wide{position:absolute;right:24px;bottom:68px;width:240px;height:300px}
+.ds-wide{left:24px;width:752px;height:275px;bottom:84px}
+.ds-caption{position:absolute;bottom:0;left:0;right:0;height:56px;padding:0 24px;display:flex;align-items:center;gap:12px;background:#171d30;font-size:19px}
+.ds-caption b{padding:3px 10px;border-radius:8px;background:#c6acff;color:#19132c}
+.ds-bubble,.ds-strip,.ds-pseudo{position:absolute;border-radius:12px;padding:12px 16px;background:#fff6dc;color:#221e35}
+.ds-bubble{right:24px;top:20px;width:230px;box-sizing:border-box;font-size:18px}
+.ds-strip{top:18px;left:24px;font-weight:bold}
+.ds-pseudo{bottom:63px;left:24px;padding:4px 12px;font-size:16px}
+.ds-script{width:250px;height:320px}.ds-script pre{font-size:17px}
+.ds-movie{position:absolute;right:24px;top:8px;width:480px;height:330px}
+.ds-watch{position:absolute;right:24px;bottom:63px;border:0;cursor:pointer;font-size:16px}
+.ds-poster,.ds-eyes{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px}
+.ds-poster svg{width:80px;height:80px}.ds-poster ol{margin:0}.ds-eyes{font-size:38px;color:#ffd23f;animation:ds-pulse .45s ease}
+.ds-meter{position:absolute;right:8px;top:4px;background:#111;color:#aff;padding:4px;font:14px monospace}
+.ds-stage[data-running=false] *,.ct-dashboard:has(.ds-stage[data-running=true]) :is(.float-symbol,.blob,.hero-card,.grad-text,.wave,.code-window,.code-line,.rocket){animation-play-state:paused!important}
+@keyframes ds-pulse{50%{transform:scale(1.04)}}@keyframes ds-press{50%{transform:scale(.95)}}@keyframes ds-fill{from{transform:scaleX(0)}}
+@media(max-width:900px){.ds-frame-row{order:-1;height:auto}.ds-frame-row .dashboard-demo-frame{width:100%;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.ds-stage *{animation:none!important}}
+
+.ds-stage[data-page=movie] .ds-caption{line-height:1.16;font-size:16px}
+.ds-stage[data-page=learn] .ds-card{animation:ds-card-in .25s ease both}
+@keyframes ds-card-in{from{opacity:.4;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.ds-stage[data-page=learn] .ds-card{animation:none}}
+
+.dashboard-slider .dashboard-open-button{transition:transform .2s ease}
+.dashboard-slider .dashboard-open-button:hover{filter:none}

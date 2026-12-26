@@ -9,6 +9,8 @@
     "check:encoding": "node scripts/check-encoding.mjs",
     "test:algos": "node scripts/test-algos.mjs",
     "test:narrator": "node scripts/test-narrator.mjs",
+    "test:slideshow": "node scripts/test-slideshow.mjs",
+    "test:democlock": "node scripts/test-demo-clock.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

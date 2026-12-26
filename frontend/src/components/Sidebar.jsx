@@ -12,7 +12,7 @@ export const NAV_ITEMS = [
   { id: "explainer", label: "AI Explainer" },
   { id: "movie", label: "3D Movie" },
   { id: "learn", label: "Learning Center" },
-  { id: "algo", label: "Algorithm Visualizer", mobileOnly: true },
+  { id: "algo", label: "Algorithm Visualizer" },
 ];
 
 export default function Sidebar({ user, page, onNavigate, onLogout }) {

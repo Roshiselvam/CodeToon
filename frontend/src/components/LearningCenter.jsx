@@ -1,9 +1,9 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import LessonPreview from "./LessonPreview.jsx";
 import LessonQuiz from "./LessonQuiz.jsx";
 import Sidebar from "./Sidebar.jsx";
 import { courses, getCourseTopics, getLessonNeighbors } from "../data/learn/index.js";
-import { loadLearnProgress, markLessonComplete, PASS_SCORE, recordQuizScore, saveLearnProgress } from "../lib/learnProgress.js";
+import { PASS_SCORE } from "../lib/learnProgress.js";
 import "../css/learn.css";
 
 const LOCK_NEXT_UNTIL_PASS = false;
@@ -338,7 +338,7 @@ function CourseCompletion({ course, topics, records, nextLocked, onBack, onOpenL
   );
 }
 
-function CourseView({ course, topic, topics, records, exampleActions, onBack, onOpenLesson, onScore, onComplete }) {
+function CourseView({ status, course, topic, topics, records, exampleActions, onBack, onOpenLesson, onScore, onComplete }) {
   const lessonKey = `${course.id}/${topic.id}`;
   const record = records[lessonKey];
   const { previous, next } = getLessonNeighbors(course.id, topic.id);
@@ -356,6 +356,7 @@ function CourseView({ course, topic, topics, records, exampleActions, onBack, on
           <span aria-hidden="true">›</span>
           <span aria-current="page">{topic.title}</span>
         </nav>
+        <SyncStatus status={status} />
         <MobileTopics course={course} topics={topics} selectedId={topic.id} records={records} onSelect={onSelect} />
         <LessonSearch course={course} topics={topics} onSelect={onSelect} />
       </div>
@@ -430,22 +431,27 @@ function CourseView({ course, topic, topics, records, exampleActions, onBack, on
   );
 }
 
-export default function LearningCenter({ user, initialLesson, onNavigate, onLogout, onOpenEditor, onExplainCode }) {
-  const [progress, setProgress] = useState(() => loadLearnProgress(user.id));
+function SyncStatus({ status }) {
+  return <small role="status">
+    {status === "local" && "Progress is saved on this device only"}
+    {status === "synced" && <><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16">
+      <path d="m2 8 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" />
+    </svg> Synced</>}
+  </small>;
+}
+
+export default function LearningCenter({ sync, user, initialLesson, onNavigate, onLogout, onOpenEditor, onExplainCode }) {
+  const { progress, status } = useSyncExternalStore(sync.subscribe, sync.getSnapshot);
+  useEffect(() => { sync.refresh(); }, [sync]);
   const [selection, setSelection] = useState(initialLesson ?? null);
   const course = courses.find(({ id }) => id === selection?.courseId);
   const topics = course ? getCourseTopics(course.id) : [];
   const topic = topics.find(({ id }) => id === selection?.lessonId);
 
-  function persistProgress(updatedProgress) {
-    setProgress(updatedProgress);
-    saveLearnProgress(user.id, updatedProgress);
-  }
-
   function openLesson(courseId, lessonId) {
     const lastOpened = { courseId, lessonId };
     setSelection(lastOpened);
-    persistProgress({ ...progress, lastOpened });
+    sync.open(courseId, lessonId);
   }
 
   function showCourses() {
@@ -465,6 +471,7 @@ export default function LearningCenter({ user, initialLesson, onNavigate, onLogo
       <main className="main-content learn-main">
         {course && topic ? (
           <CourseView
+            status={status}
             course={course}
             topic={topic}
             topics={topics}
@@ -472,13 +479,14 @@ export default function LearningCenter({ user, initialLesson, onNavigate, onLogo
             exampleActions={{ onOpenEditor, onExplainCode }}
             onBack={showCourses}
             onOpenLesson={openLesson}
-            onScore={(lessonKey, score) => persistProgress(recordQuizScore(progress, lessonKey, score))}
-            onComplete={(lessonKey) => persistProgress(markLessonComplete(progress, lessonKey))}
+            onScore={sync.score}
+            onComplete={sync.complete}
           />
         ) : (
           <>
             <header className="learn-heading">
               <h1>Learning Center</h1>
+              <SyncStatus status={status} />
               <p>Choose a course and learn one idea at a time.</p>
             </header>
             <div className="learn-course-grid">

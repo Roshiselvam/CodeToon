@@ -5,7 +5,7 @@ import {
   clearRememberedQuality,
   getCachedRendererName,
   retryWebGL,
-} from "../lib/webglHost.js";
+} from "../lib/demoQuality.js";
 import { getNavIcon } from "./NavIcons.jsx";
 import DemoShell from "./demos/DemoShell.jsx";
 import "../css/demos.css";

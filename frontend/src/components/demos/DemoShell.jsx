@@ -8,7 +8,7 @@ import {
   getCachedRendererName,
   readRememberedQuality,
   writeRememberedQuality,
-} from "../../lib/webglHost.js";
+} from "../../lib/demoQuality.js";
 
 let meterEnabled = false;
 const Runtime = createContext(null);

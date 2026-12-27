@@ -17,8 +17,10 @@
     "test:trace-to-timeline": "node scripts/test-trace-to-timeline.mjs",
     "test:movie-plan": "node scripts/test-movie-plan.mjs",
     "test:movie-engine": "node scripts/test-movie-engine.mjs",
-    "test": "npm run test:algos && npm run test:narrator && npm run test:slideshow && npm run test:democlock && npm run test:learn && npm run test:mini-tracer && npm run test:trace-to-timeline && npm run test:movie-plan && npm run test:movie-engine",
-    "check:all": "npm run check:encoding && npm test && npm run build"
+    "test": "npm run test:algos && npm run test:narrator && npm run test:slideshow && npm run test:democlock && npm run test:learn && npm run test:mini-tracer && npm run test:trace-to-timeline && npm run test:movie-plan && npm run test:movie-engine && npm run test:learnsync",
+    "check:all": "npm run check:encoding && npm test && npm run build",
+    "test:learnsync": "node scripts/test-learn-sync.mjs",
+    "setup:clang": "node scripts/setup-clang.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

@@ -1,5 +1,6 @@
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { createLearnSync } from "../lib/learnProgressSync.js";
 import Login from "./Login.jsx";
 import Register from "./Register.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -18,6 +19,10 @@ function pageFromLocation() {
 
 export default function App() {
   const { user, loading, signOut } = useAuth();
+
+  const userId = user?.id;
+  const learnSync = useMemo(() => userId ? createLearnSync(userId) : null, [userId]);
+  useEffect(() => learnSync?.start(), [learnSync]);
 
   const [authPage, setAuthPage] = useState("login");
   const [page, setPage] = useState(() => pageFromLocation());
@@ -142,6 +147,7 @@ export default function App() {
           />
         ) : page === "learn" ? (
           <LearningCenter
+            sync={learnSync}
             key={user.id}
             user={user}
             initialLesson={learningStart}

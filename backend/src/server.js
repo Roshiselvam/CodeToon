@@ -3,7 +3,6 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import explainRoutes from "./routes/explain.routes.js";
-import storyRoutes from "./routes/story.routes.js";
 import ttsRoutes from "./routes/tts.routes.js";
 
 import healthRoutes from "./routes/health.routes.js";
@@ -25,9 +24,6 @@ app.use("/api", healthRoutes);
 
 // AI Code Explainer API
 app.use("/api/explain", explainRoutes);
-
-// Story API
-app.use("/api/story", storyRoutes);
 
 // Natural voice API (Gemini text-to-speech)
 app.use("/api/tts", ttsRoutes);

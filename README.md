@@ -17,7 +17,7 @@ CodeToon helps beginners learn programming by running code, following visual exp
 | --- | --- |
 | `frontend/src/` | React 19 pages, lessons, runners and animations. Vite builds the app. The 3D scenes use three.js and React Three Fiber. |
 | `frontend/public/clang/` | clang.js WebAssembly compiler, linker, worker and system files for C and C++. |
-| `backend/src/` | Express 5 API for Gemini explanations, stories and speech. Supabase Auth supplies sign-in and session tokens. |
+| `backend/src/` | Express 5 API for Gemini explanations, follow-up questions and speech. Supabase Auth supplies sign-in and session tokens. |
 | `frontend/scripts/`, `backend/scripts/` | Automated tests and development utilities. |
 | `docs/` | Manual testing guide. |
 

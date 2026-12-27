@@ -17,8 +17,7 @@
     "test:trace-to-timeline": "node scripts/test-trace-to-timeline.mjs",
     "test:movie-plan": "node scripts/test-movie-plan.mjs",
     "test:movie-engine": "node scripts/test-movie-engine.mjs",
-    "test:story-player": "node scripts/test-story-player.mjs",
-    "test": "npm run test:algos && npm run test:narrator && npm run test:slideshow && npm run test:democlock && npm run test:learn && npm run test:mini-tracer && npm run test:trace-to-timeline && npm run test:movie-plan && npm run test:movie-engine && npm run test:story-player",
+    "test": "npm run test:algos && npm run test:narrator && npm run test:slideshow && npm run test:democlock && npm run test:learn && npm run test:mini-tracer && npm run test:trace-to-timeline && npm run test:movie-plan && npm run test:movie-engine",
     "check:all": "npm run check:encoding && npm test && npm run build"
   },
   "dependencies": {
@@ -28,13 +27,11 @@
     "monaco-editor": "^0.55.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.6",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "@vitejs/plugin-react": "^4.7.0",
-    "tailwindcss": "^4.1.0",
     "vite": "^6.4.0"
   }
 }

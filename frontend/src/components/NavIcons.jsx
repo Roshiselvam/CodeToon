@@ -26,7 +26,7 @@ export function FlowchartIcon() { return <IconFrame><rect x="4" y="5" width="8" 
 export function DebugIcon() { return <IconFrame><path d="M11 9h10v14H11zM8 13H5m3 5H5m19-5h3m-3 5h3M13 6l-2-3m8 3 2-3" fill="#9be564" stroke={INK} strokeWidth="1.8" strokeLinecap="round" /><ToonEyes x={12} y={15} scale={0.65} /></IconFrame>; }
 export function GenericIcon() { return <IconFrame><rect x="5" y="5" width="22" height="22" rx="6" fill="#b8c1d9" stroke={INK} strokeWidth="2" /><path d="M10 16h12M16 10v12" stroke={INK} strokeWidth="2" strokeLinecap="round" /><ToonEyes x={11} y={24} scale={0.65} /></IconFrame>; }
 
-const ICONS = { dashboard: DashboardIcon, editor: EditorIcon, explainer: ExplainerIcon, movie: MovieIcon, learn: LearnIcon, algo: AlgoIcon, visualizer: AlgoIcon, flowchart: FlowchartIcon, debug: DebugIcon };
+const ICONS = { dashboard: DashboardIcon, editor: EditorIcon, explainer: ExplainerIcon, movie: MovieIcon, learn: LearnIcon, algo: AlgoIcon, flowchart: FlowchartIcon, debug: DebugIcon };
 
 export function getNavIcon(id) {
   const Icon = ICONS[id] || GenericIcon;

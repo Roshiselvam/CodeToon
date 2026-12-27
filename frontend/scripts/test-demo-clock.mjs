@@ -16,6 +16,17 @@ assert.equal(clock.t, 3, "resume continues without jumping");
 clock.activate();
 assert.equal(clock.t, 0, "activation restarts at zero");
 
+const sped = createDemoClock(10, { speed: 10 / 7 });
+assert.equal(sped.speed, 10 / 7, "exposes speed factor");
+sped.tick(3.5);
+assert.ok(Math.abs(sped.t - 5) < 1e-9, "half of 7 s real time reaches 5 s of 10 s storyboard");
+sped.pause();
+sped.tick(2);
+assert.ok(Math.abs(sped.t - 5) < 1e-9, "pause holds sped-up clock");
+sped.resume();
+sped.tick(3.5);
+assert.ok(sped.t < 1e-9 || Math.abs(sped.t - 10) < 1e-9, "10 s storyboard wraps cleanly after 7 s real time");
+
 const reduced = createDemoClock(9, { reducedMotion: true });
 reduced.tick(4);
 assert.equal(reduced.t, 0, "reduced motion does not animate");

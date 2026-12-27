@@ -4,3 +4,8 @@ dist/
 .env.local
 backend/.env
 .DS_Store
+.tts-cache/
+backend/.tts-cache/
+*.log
+.vite/
+coverage/

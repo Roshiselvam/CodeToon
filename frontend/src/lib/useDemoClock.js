@@ -11,13 +11,15 @@ export function at(t, times) {
   return -1;
 }
 
-export function createDemoClock(duration = 9, { reducedMotion = false } = {}) {
+export function createDemoClock(duration = 9, { reducedMotion = false, speed = 1 } = {}) {
+  const rate = Number.isFinite(speed) && speed > 0 ? speed : 1;
   let t = 0;
   let paused = false;
   return {
     get t() { return t; },
+    get speed() { return rate; },
     get paused() { return paused; },
-    tick(dt) { if (!paused && !reducedMotion) t = (t + Math.max(0, dt)) % duration; return t; },
+    tick(dt) { if (!paused && !reducedMotion) t = (t + Math.max(0, dt) * rate) % duration; return t; },
     pause() { paused = true; },
     resume() { if (!reducedMotion) paused = false; },
     activate() { t = 0; },
@@ -25,11 +27,11 @@ export function createDemoClock(duration = 9, { reducedMotion = false } = {}) {
   };
 }
 
-export default function useDemoClock({ duration = 9, paused = false, activeKey = "default" } = {}) {
+export default function useDemoClock({ duration = 9, paused = false, activeKey = "default", speed = 1 } = {}) {
   const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const clockRef = useRef(null);
-  if (!clockRef.current || clockRef.current.duration !== duration) {
-    clockRef.current = createDemoClock(duration, { reducedMotion });
+  if (!clockRef.current || clockRef.current.duration !== duration || clockRef.current.speed !== speed) {
+    clockRef.current = createDemoClock(duration, { reducedMotion, speed });
     clockRef.current.duration = duration;
   }
   const clock = clockRef.current;

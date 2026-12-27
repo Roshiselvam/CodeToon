@@ -5,7 +5,12 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "check:tts": "node scripts/check-tts.mjs"
+    "check:tts": "node scripts/check-tts.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "test:tts-chain": "node scripts/test-tts-chain.mjs",
+    "test:require-supabase-user": "node scripts/test-require-supabase-user.mjs",
+    "test": "npm run test:tts-chain && npm run test:require-supabase-user",
+    "check:all": "npm run check:syntax && npm test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
